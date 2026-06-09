@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACSSUR Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F33; --blue:#2563EB; --orange:#F97316; --amber:#F59E0B;
+    --green:#16A34A; --red:#DC2626; --bg:#F1F5F9; --card:#FFFFFF;
+    --ink:#0F172A; --muted:#94A3B8; --line:#E8EDF2;
+    --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+    --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button{font-family:var(--body);cursor:pointer}
+  .page{max-width:760px;margin:0 auto;padding:0 16px 40px}
+  svg{display:block}
+
+  /* header */
+  .header{display:flex;justify-content:space-between;align-items:center;padding:18px 4px 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .h-left{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo-sm{width:36px;height:36px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .h-kicker{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+  .h-badge{background:var(--orange);color:#fff;font-size:10px;padding:2px 7px;border-radius:6px;letter-spacing:.3px;text-transform:none}
+  .h-titre{font-family:var(--display);font-size:20px;font-weight:700;color:var(--navy);margin-top:1px}
+  .h-right{display:flex;align-items:center;gap:10px}
+  .h-nom{font-size:13px;font-weight:600;color:#475569}
+  .quit{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;color:#64748B;display:flex;align-items:center;justify-content:center}
+
+  /* hero */
+  .hero{background:var(--navy);border-radius:18px;padding:22px;color:#fff;box-shadow:0 10px 30px rgba(11,31,51,.18)}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px}
+  .hero-eye{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#7E93AB}
+  .hero-level{font-family:var(--display);font-size:30px;font-weight:700;margin-top:2px}
+  .hero-stats{display:flex;gap:18px}
+  .stat{text-align:center;min-width:52px}
+  .stat svg{margin:0 auto;opacity:.85}
+  .stat-val{font-family:var(--display);font-size:19px;font-weight:700;margin-top:3px}
+  .stat-lab{font-size:10.5px;color:#7E93AB;text-transform:uppercase;letter-spacing:.4px}
+  .track{height:9px;background:rgba(255,255,255,.12);border-radius:20px;margin-top:20px;overflow:hidden}
+  .fill{height:100%;border-radius:20px;transition:width .5s ease}
+  .prog-lab{font-size:12.5px;color:#A9BBCF;margin-top:9px}
+
+  /* sections */
+  .sec{display:flex;align-items:center;gap:7px;margin:26px 4px 12px;font-size:12.5px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+
+  /* badges */
+  .badge-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .badge{border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+  .badge.on{background:var(--card);border:1px solid #FCD9B6}
+  .badge.off{background:#F8FAFC;border:1px dashed #CBD5E1;opacity:.7}
+  .badge-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .badge.on .badge-ic{background:#FFF3E6;color:var(--orange)}
+  .badge.off .badge-ic{background:#EEF2F6;color:var(--muted)}
+  .badge-nom{font-size:12.5px;font-weight:700;color:var(--navy)}
+  .badge-desc{font-size:10.5px;color:var(--muted);line-height:1.3}
+
+  /* modules */
+  .mod-grid{display:flex;flex-direction:column;gap:10px}
+  .mod-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;transition:transform .1s,box-shadow .1s}
+  .mod-card:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+  .mod-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+  .mod-body{flex:1;min-width:0}
+  .mod-titre{font-size:14.5px;font-weight:700;color:var(--navy);font-family:var(--display)}
+  .mod-sub{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .mod-meta{font-size:12px;margin-top:5px}
+
+  /* module ouvert */
+  .back{display:inline-flex;align-items:center;gap:4px;background:none;border:none;color:#64748B;font-size:13px;font-weight:600;padding:16px 4px 8px}
+  .mod-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .mod-head .mod-ic{width:52px;height:52px}
+  .mod-head-titre{font-family:var(--display);font-size:20px;font-weight:700;color:var(--navy)}
+  .lecon{background:var(--card);border-radius:16px;padding:22px;border:1px solid var(--line)}
+  .lecon-step{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .lecon-titre{font-family:var(--display);font-size:19px;font-weight:700;color:var(--navy);margin:8px 0 12px}
+  .lecon-txt{font-size:15px;line-height:1.65;color:#334155}
+  .lecon-nav{display:flex;align-items:center;gap:10px;margin-top:22px}
+
+  /* quiz */
+  .qprog{height:6px;background:#EEF2F6;border-radius:10px;margin-bottom:16px;overflow:hidden}
+  .qprog-fill{height:100%;border-radius:10px;transition:width .3s}
+  .quiz-q{font-family:var(--display);font-size:18px;font-weight:700;color:var(--navy);margin:8px 0 16px;line-height:1.4}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff;font-size:14.5px;color:#1E293B;text-align:left;font-weight:500;width:100%}
+  .opt.good{border-color:var(--green);background:#F0FDF4;color:#14532D;font-weight:600}
+  .opt.bad{border-color:var(--red);background:#FEF2F2;color:#7F1D1D;font-weight:600}
+  .opt.muted{color:var(--muted)}
+  .opt:disabled{cursor:default}
+  .explain{display:flex;gap:8px;margin-top:14px;padding:12px 14px;background:#F8FAFC;border-radius:10px;font-size:13.5px;color:#475569;line-height:1.5;border:1px solid #EEF2F6}
+
+  /* resultat */
+  .result{background:var(--card);border-radius:18px;padding:32px;text-align:center;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
+  .ring{width:116px;height:116px;border-radius:50%;border:7px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:16px}
+  .ring-pct{font-family:var(--display);font-size:30px;font-weight:700}
+  .ring-frac{font-size:13px;color:var(--muted);font-weight:600}
+  .result-titre{font-family:var(--display);font-size:21px;font-weight:700;color:var(--navy)}
+  .result-txt{font-size:14px;color:#64748B;margin-top:8px;max-width:380px;line-height:1.55}
+
+  /* boutons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 20px;border-radius:11px;border:none;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700}
+  .btn.orange{background:var(--orange)}
+  .btn.full{width:100%}
+  .ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:11px;border:1.5px solid #E2E8F0;background:#fff;color:#475569;font-size:14px;font-weight:600}
+
+  /* manager */
+  .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .kpi{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line);display:flex;align-items:center;gap:13px}
+  .kpi-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .kpi-val{font-family:var(--display);font-size:24px;font-weight:700;color:var(--navy);line-height:1}
+  .kpi-lab{font-size:12px;color:var(--muted);margin-top:4px}
+  .alert{display:flex;gap:11px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:15px;margin-top:16px;font-size:13.5px;color:#78350F;line-height:1.5}
+  .chart{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+  .crow{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+  .crow:last-child{margin-bottom:0}
+  .clab{flex:0 0 150px;font-size:12px;color:#475569;text-align:right;line-height:1.25}
+  .ctrack{flex:1;height:18px;background:#EEF2F6;border-radius:6px;overflow:hidden}
+  .cfill{height:100%;border-radius:6px;transition:width .5s}
+  .cval{flex:0 0 42px;font-size:12px;font-weight:700;color:var(--navy)}
+  .table{background:var(--card);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+  .tr-head{display:flex;align-items:center;padding:12px 16px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;border-bottom:1px solid #EEF2F6;background:#FAFBFC}
+  .tr{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:13.5px}
+  .tr:last-child{border-bottom:none}
+  .tc{flex:1;text-align:center;display:flex;justify-content:center;align-items:center}
+  .tc.name{flex:2;justify-content:flex-start;gap:10px}
+  .rang{width:24px;height:24px;border-radius:7px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#E2E8F0;color:#64748B}
+  .rang.first{background:var(--amber);color:#fff}
+  .tr-nom{font-weight:600;color:#1E293B}
+  .pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .empty{padding:26px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .mini{display:inline-flex;align-items:center;gap:6px}
+  .mini-track{width:52px;height:6px;background:#EEF2F6;border-radius:10px;overflow:hidden}
+  .mini-fill{height:100%;background:var(--blue);border-radius:10px}
+  .flame{display:inline-flex;align-items:center;gap:3px;font-weight:600}
+
+  /* login */
+  .login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 100% at 50% 0%,#0B1F33 0%,#0B1F33 38%,#F1F5F9 38%)}
+  .login-card{background:var(--card);border-radius:20px;padding:28px;width:100%;max-width:410px;box-shadow:0 20px 50px rgba(11,31,51,.25)}
+  .brand-row{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+  .brand-name{font-family:var(--display);font-size:21px;font-weight:700;color:var(--navy)}
+  .brand-sub{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .lab{font-size:12.5px;font-weight:600;color:#475569;margin-bottom:8px}
+  .input{width:100%;padding:13px 15px;border-radius:11px;border:1.5px solid #E2E8F0;font-size:15px;font-family:var(--body);color:var(--ink);outline:none}
+  .input:focus{border-color:var(--blue)}
+  .role-row{display:flex;gap:10px}
+  .role{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff;color:#64748B;font-size:13.5px;font-weight:600}
+  .role.active{border-color:var(--blue);background:#EFF5FF;color:var(--blue);font-weight:700}
+  .recent{margin-top:22px;padding-top:18px;border-top:1px solid #F1F5F9}
+  .recent-t{font-size:12px;color:var(--muted);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{padding:7px 13px;border-radius:20px;border:1px solid #E2E8F0;background:#F8FAFC;font-size:13px;color:#475569;font-weight:500}
+  .login-foot{font-size:12px;color:var(--muted);margin-top:20px;max-width:400px;text-align:center;line-height:1.5}
+  .reset{background:none;border:none;color:#CBD5E1;font-size:11px;margin-top:14px;text-decoration:underline}
+
+
+  /* ludification démo */
+  .quest-card{background:linear-gradient(135deg,#FFFFFF 0%,#FFF7ED 100%);border:1px solid #FED7AA;border-radius:16px;padding:16px;margin-top:16px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 8px 24px rgba(249,115,22,.08)}
+  .quest-ic{width:42px;height:42px;border-radius:13px;background:#FFEDD5;color:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .quest-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#EA580C;font-weight:800}
+  .quest-title{font-family:var(--display);font-size:16px;color:var(--navy);font-weight:700;margin-top:2px}
+  .quest-txt{font-size:13px;color:#64748B;line-height:1.45;margin-top:3px}
+  .scenario{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:14px;margin:0 0 14px;display:flex;gap:11px;align-items:flex-start}
+  .scenario strong{display:block;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+  .scenario span{font-size:13px;color:#475569;line-height:1.45}
+  .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .quiz-score{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#EFF6FF;color:#2563EB;border:1px solid #BFDBFE;padding:6px 10px;font-size:12px;font-weight:800}
+  .quick-demo{margin-top:16px;padding-top:16px;border-top:1px solid #F1F5F9}
+  .toast-wrap{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+  .toast{background:#0B1F33;color:#fff;border-radius:13px;padding:12px 14px;box-shadow:0 14px 35px rgba(15,23,42,.25);font-size:13px;font-weight:700;animation:toastIn .25s ease both}
+  @keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .celebrate{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+  .celebrate span{position:absolute;top:-12px;width:8px;height:14px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+  .badge.on{position:relative;box-shadow:0 8px 20px rgba(249,115,22,.08)}
+  .badge.on:after{content:"";position:absolute;inset:-2px;border-radius:16px;border:1px solid rgba(249,115,22,.24);opacity:0;animation:pulseBadge 2.8s ease-in-out infinite}
+  @keyframes pulseBadge{0%,70%,100%{opacity:0;transform:scale(.98)}35%{opacity:1;transform:scale(1.02)}}
+  @media(max-width:520px){.quest-card,.scenario{padding:13px}.quiz-head{align-items:flex-start;flex-direction:column}.toast-wrap{left:14px;right:14px;bottom:14px}}
+
+  @media(max-width:520px){.clab{flex:0 0 110px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   ICÔNES SVG
+========================================================= */
+const PATHS = {
+  cap:'<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  cright:'<path d="m9 18 6-6-6-6"/>',
+  cleft:'<path d="m15 18-6-6 6-6"/>',
+  check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  xc:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  trend:'<path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/>',
+  bar:'<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>',
+  star:'<path d="m12 2 3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/>',
+  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  spark:'<path d="m12 3 1.6 4.8L18 9l-4.4 1.2L12 15l-1.6-4.8L6 9l4.4-1.2z"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'
+};
+function icon(n,s=20,c='currentColor'){
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+PATHS[n]+'</svg>';
+}
+
+/* =========================================================
+   DONNÉES MÉTIER
+========================================================= */
+const MODULES = [
+  {id:"fondamentaux",titre:"Les fondamentaux de la complémentaire santé",sous:"Comprendre ce que rembourse vraiment une mutuelle",ic:"shield",accent:"#2563EB",
+   lecons:[
+     {t:"Régime obligatoire et régime complémentaire",c:"La Sécurité sociale (régime obligatoire) ne rembourse qu'une partie des frais de santé, calculée sur une base de remboursement (la BRSS). La complémentaire santé intervient ensuite pour couvrir tout ou partie de ce qui reste à la charge de l'assuré. Notre rôle, c'est d'expliquer clairement ce double étage au client senior, souvent perdu entre les deux."},
+     {t:"Ticket modérateur et reste à charge",c:"Le ticket modérateur, c'est la part qui reste après le remboursement de la Sécurité sociale, calculée sur la BRSS. Le reste à charge réel, lui, inclut aussi les dépassements d'honoraires et les forfaits. Un senior qui consulte un spécialiste en secteur 2 peut avoir un reste à charge élevé, c'est exactement là que la qualité des garanties fait la différence."},
+     {t:"Lire un tableau de garanties",c:"Les garanties s'expriment souvent en pourcentage de la BRSS (par exemple 100 %, 200 %, 300 %) ou en forfait annuel en euros. Plus le pourcentage est élevé, mieux les dépassements sont couverts. Savoir traduire « 300 % BRSS » en langage client, c'est savoir rassurer."}
+   ],
+   quiz:[
+     {q:"Que signifie la BRSS ?",o:["Base de remboursement de la Sécurité sociale","Barème régional des soins spécialisés","Bonus de remboursement santé senior"],r:0,e:"La BRSS est le tarif de référence sur lequel la Sécurité sociale calcule son remboursement."},
+     {q:"Le ticket modérateur correspond à :",o:["La part remboursée par la Sécurité sociale","La part qui reste après le remboursement de la Sécurité sociale","Le montant des dépassements d'honoraires"],r:1,e:"Le ticket modérateur est la part non prise en charge par le régime obligatoire, hors dépassements."},
+     {q:"Une garantie « 300 % BRSS » signifie que :",o:["Le client est remboursé trois fois le prix payé","La prise en charge totale atteint 300 % de la base de remboursement","Le contrat coûte 300 € par mois"],r:1,e:"Le pourcentage s'applique à la base de remboursement, ce qui couvre mieux les dépassements."},
+     {q:"Le reste à charge réel d'un senior peut inclure :",o:["Uniquement le ticket modérateur","Le ticket modérateur, les dépassements et les forfaits","Rien, tout est toujours remboursé"],r:1,e:"Le reste à charge réel additionne plusieurs postes, d'où l'intérêt d'une bonne complémentaire."}
+   ]},
+  {id:"cent-sante",titre:"Le 100 % Santé",sous:"Optique, dentaire, audio sans reste à charge",ic:"pulse",accent:"#16A34A",
+   lecons:[
+     {t:"Le principe du reste à charge zéro",c:"Le dispositif 100 % Santé permet d'accéder à des équipements optiques, dentaires et auditifs intégralement remboursés par la Sécurité sociale et la complémentaire, sans aucun reste à charge. C'est un argument très fort auprès des seniors, gros consommateurs sur ces trois postes."},
+     {t:"Trois paniers de soins",c:"Chaque poste propose un panier 100 % Santé (sans reste à charge) et des paniers à tarifs libres. Le client garde le choix, il peut prendre l'offre sans reste à charge ou monter en gamme avec une participation. Notre rôle est d'expliquer ce choix sans le subir."},
+     {t:"L'argument senior",c:"L'audioprothèse est souvent le déclencheur d'adhésion chez les plus de 60 ans. Mettre en avant l'accès aux aides auditives sans reste à charge, puis élargir vers l'optique et le dentaire, est une mécanique de découverte efficace."}
+   ],
+   quiz:[
+     {q:"Le 100 % Santé concerne :",o:["L'hospitalisation et la pharmacie","L'optique, le dentaire et l'audiologie","Uniquement les médecines douces"],r:1,e:"Le dispositif couvre trois postes, optique, dentaire et aides auditives."},
+     {q:"Dans le panier 100 % Santé, le client paie :",o:["Aucun reste à charge","La moitié du prix","Un forfait fixe"],r:0,e:"Le panier 100 % Santé est intégralement pris en charge."},
+     {q:"Un client peut-il refuser le panier 100 % Santé ?",o:["Non, c'est obligatoire","Oui, il peut choisir un panier à tarif libre","Seulement avec accord du médecin"],r:1,e:"Le client garde la liberté de monter en gamme avec une participation."},
+     {q:"Quel poste déclenche souvent l'intérêt des seniors ?",o:["L'orthodontie","L'audioprothèse","La chirurgie esthétique"],r:1,e:"L'accès aux aides auditives sans reste à charge est un fort déclencheur."}
+   ]},
+  {id:"public-senior",titre:"Connaître le public senior",sous:"Besoins, freins et leviers d'adhésion",ic:"users",accent:"#F97316",
+   lecons:[
+     {t:"Des besoins de santé qui évoluent",c:"Le senior consomme davantage de soins, consultations spécialisées, hospitalisations, appareillages. Ses priorités sont la prise en charge de l'hospitalisation, le dentaire et l'audio. Comprendre ce profil de consommation, c'est proposer la bonne garantie plutôt que la plus chère."},
+     {t:"Les freins à l'achat",c:"Le prix reste le premier frein, suivi de la peur de mal choisir et de la complexité perçue des contrats. La confiance se gagne par la pédagogie, reformuler simplement, donner des exemples concrets, ne jamais survendre."},
+     {t:"Le rôle du conseil",c:"Le senior achète d'abord une relation de confiance. Un conseiller qui prend le temps d'expliquer la résiliation, les délais et les garanties réelles fidélise mieux qu'un argumentaire purement tarifaire."}
+   ],
+   quiz:[
+     {q:"Quel poste est prioritaire pour beaucoup de seniors ?",o:["L'orthodontie","L'hospitalisation","La maternité"],r:1,e:"L'hospitalisation est une préoccupation majeure du public senior."},
+     {q:"Quel est le premier frein à l'adhésion ?",o:["Le prix","La couleur de la carte","La langue du contrat"],r:0,e:"Le prix est le frein numéro un, devant la peur de mal choisir."},
+     {q:"Comment gagner la confiance d'un senior ?",o:["En allant le plus vite possible","Par la pédagogie et des exemples concrets","En insistant uniquement sur le tarif"],r:1,e:"La pédagogie et la clarté priment sur l'argument prix seul."},
+     {q:"Le senior achète avant tout :",o:["Le contrat le moins cher","Une relation de confiance","Le contrat le plus complexe"],r:1,e:"La relation de confiance est le vrai moteur d'adhésion et de fidélisation."}
+   ]},
+  {id:"cadre-legal",titre:"Le cadre légal",sous:"Loi Évin, loi Madelin, contrats responsables",ic:"file",accent:"#7C3AED",
+   lecons:[
+     {t:"La loi Évin",c:"La loi Évin protège les anciens salariés, un retraité ou une personne quittant l'entreprise peut conserver sa complémentaire collective, sans questionnaire médical ni délai de carence, avec un encadrement de l'évolution tarifaire. C'est un sujet sensible et fréquent chez les nouveaux retraités."},
+     {t:"La loi Madelin",c:"La loi Madelin permet aux travailleurs non salariés de déduire fiscalement leurs cotisations de complémentaire santé et de prévoyance, dans certaines limites. Utile à connaître pour les clients indépendants encore en activité ou récemment retraités."},
+     {t:"Les contrats responsables",c:"Un contrat responsable respecte un cahier des charges (planchers et plafonds de prise en charge, respect du parcours de soins) en échange d'avantages fiscaux et sociaux. La quasi-totalité des contrats du marché sont responsables, c'est un gage de conformité à connaître."}
+   ],
+   quiz:[
+     {q:"La loi Évin concerne principalement :",o:["Le maintien de la couverture après le départ de l'entreprise","La fiscalité des indépendants","Le plafond des dépassements d'honoraires"],r:0,e:"La loi Évin protège le maintien de la complémentaire pour les anciens salariés."},
+     {q:"Avec la loi Évin, le maintien se fait :",o:["Avec questionnaire médical","Sans questionnaire médical ni délai de carence","Uniquement pour les moins de 60 ans"],r:1,e:"Aucun questionnaire médical ni délai de carence n'est exigé."},
+     {q:"La loi Madelin s'adresse :",o:["Aux salariés du privé","Aux travailleurs non salariés","Aux fonctionnaires uniquement"],r:1,e:"Elle permet aux indépendants de déduire fiscalement leurs cotisations."},
+     {q:"Un contrat responsable :",o:["Respecte un cahier des charges pour des avantages fiscaux","Est réservé aux entreprises","Interdit toute prise en charge optique"],r:0,e:"Le respect du cahier des charges ouvre droit à des avantages fiscaux et sociaux."}
+   ]},
+  {id:"resiliation",titre:"La résiliation infra-annuelle",sous:"Changer de mutuelle à tout moment",ic:"refresh",accent:"#0891B2",
+   lecons:[
+     {t:"Le principe",c:"Depuis le 1er décembre 2020, un assuré peut résilier sa complémentaire santé à tout moment après un an d'engagement, sans frais ni pénalité. Cela facilite la conquête de nouveaux clients déjà couverts ailleurs."},
+     {t:"Qui gère la résiliation",c:"Le nouvel organisme peut prendre en charge la résiliation de l'ancien contrat pour le compte du client. Présenter ce service comme un accompagnement sans rupture de garantie lève une grande partie de l'inertie à l'achat."},
+     {t:"L'argument commercial",c:"La résiliation simplifiée transforme un « je suis déjà couvert » en opportunité. Le bon réflexe, comparer les garanties réelles et le tarif, puis proposer de gérer la bascule sans démarche pour le client."}
+   ],
+   quiz:[
+     {q:"Après combien de temps peut-on résilier à tout moment ?",o:["Après 6 mois","Après 1 an d'engagement","Jamais"],r:1,e:"La résiliation à tout moment est possible après un an d'engagement."},
+     {q:"La résiliation infra-annuelle entraîne :",o:["Des frais élevés","Aucun frais ni pénalité","Une carence de 3 mois"],r:1,e:"Elle se fait sans frais ni pénalité pour l'assuré."},
+     {q:"Qui peut gérer la résiliation de l'ancien contrat ?",o:["Uniquement le client","Le nouvel organisme, pour le compte du client","La Sécurité sociale"],r:1,e:"Le nouvel assureur peut prendre en charge la démarche de résiliation."},
+     {q:"Face à un « je suis déjà couvert », le bon réflexe est :",o:["Abandonner la vente","Comparer garanties et tarif puis proposer de gérer la bascule","Promettre n'importe quel prix"],r:1,e:"La comparaison objective et l'accompagnement de la bascule transforment l'objection."}
+   ]},
+  {id:"vente",titre:"Vendre en santé senior",sous:"Méthode SONCAS appliquée",ic:"target",accent:"#DC2626",
+   lecons:[
+     {t:"Identifier le profil",c:"La méthode SONCAS aide à repérer le moteur d'achat, Sécurité, Orgueil, Nouveauté, Confort, Argent, Sympathie. Chez le senior, la Sécurité et le Confort dominent souvent, suivis de l'Argent. Adapter le discours au profil, c'est doubler ses chances de conclure."},
+     {t:"Traiter l'objection prix",c:"L'objection « c'est trop cher » se traite en ramenant la valeur, reste à charge évité, accès au 100 % Santé, accompagnement. Comparer le coût mensuel au coût d'une seule hospitalisation mal couverte recadre la perception."},
+     {t:"Conclure sans forcer",c:"La conclusion s'amorce par une question d'engagement douce, par exemple proposer de vérifier ensemble les garanties actuelles. Le senior a besoin de se sentir acteur de sa décision, jamais poussé."}
+   ],
+   quiz:[
+     {q:"Que signifie le A de SONCAS ?",o:["Adhésion","Argent","Assurance"],r:1,e:"SONCAS, Sécurité, Orgueil, Nouveauté, Confort, Argent, Sympathie."},
+     {q:"Quels moteurs dominent souvent chez le senior ?",o:["Nouveauté et Orgueil","Sécurité et Confort","Uniquement Sympathie"],r:1,e:"La Sécurité et le Confort sont des leviers majeurs chez le senior."},
+     {q:"Comment traiter l'objection « c'est trop cher » ?",o:["Baisser le prix immédiatement","Ramener la valeur et le reste à charge évité","Changer de sujet"],r:1,e:"On recadre par la valeur réelle plutôt que par la seule baisse de prix."},
+     {q:"La bonne façon de conclure avec un senior :",o:["Le pousser à signer vite","L'amener à se sentir acteur de sa décision","Ne jamais parler d'engagement"],r:1,e:"Le senior conclut quand il se sent acteur, pas poussé."}
+   ]}
+];
+
+const NIVEAUX=[
+  {nom:"Découverte",min:0,couleur:"#94A3B8"},
+  {nom:"Junior",min:120,couleur:"#2563EB"},
+  {nom:"Confirmé",min:360,couleur:"#16A34A"},
+  {nom:"Expert",min:720,couleur:"#F97316"},
+  {nom:"Référent",min:1200,couleur:"#DC2626"}
+];
+const BADGES=[
+  {id:"premier_pas",nom:"Premier pas",desc:"Premier module terminé",ic:"star"},
+  {id:"sans_faute",nom:"Sans faute",desc:"Un quiz réussi à 100 %",ic:"spark"},
+  {id:"memoire",nom:"Bien lancé",desc:"Trois modules terminés",ic:"book"},
+  {id:"expert",nom:"Maîtrise métier",desc:"Tous les modules terminés",ic:"trophy"},
+  {id:"assidu",nom:"Assidu",desc:"Trois jours d'activité de suite",ic:"flame"}
+];
+
+const CHALLENGES={
+  "fondamentaux":"Mission client : expliquer la BRSS à un senior en moins de 30 secondes, sans jargon.",
+  "cent-sante":"Mission client : repérer si l’audio, l’optique ou le dentaire peut devenir le déclencheur d’intérêt.",
+  "public-senior":"Mission client : identifier le frein principal du prospect puis reformuler avec empathie.",
+  "cadre-legal":"Mission client : rassurer un nouveau retraité sur la continuité de sa couverture.",
+  "resiliation":"Mission client : transformer un « je suis déjà couvert » en comparaison objective.",
+  "vente":"Mission client : conclure par une question douce qui laisse le senior acteur de sa décision."
+};
+const XP_REP=25;
+const KEY="acssur-academy-v1";
+const TOTAL_MOD=MODULES.length;
+
+/* =========================================================
+   PERSISTANCE
+========================================================= */
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function emptyUser(n,r){return{name:n,role:r,xp:0,scores:{},badges:[],streak:0,lastActive:null}}
+function today(){return new Date().toISOString().slice(0,10)}
+
+function seed(){
+  const mk=(n,xp,sc,b,st)=>({name:n,role:"apprenant",xp,scores:sc,badges:b,streak:st,lastActive:today()});
+  return {users:{
+    "Sarah M. (démo)":mk("Sarah M. (démo)",410,{fondamentaux:{best:4,total:4},"cent-sante":{best:4,total:4},"public-senior":{best:3,total:4},"cadre-legal":{best:3,total:4}},["premier_pas","sans_faute","memoire"],3),
+    "Thomas L. (démo)":mk("Thomas L. (démo)",175,{fondamentaux:{best:4,total:4},"cent-sante":{best:3,total:4}},["premier_pas","sans_faute"],1),
+    "Inès B. (démo)":mk("Inès B. (démo)",70,{fondamentaux:{best:2,total:4}},["premier_pas"],0)
+  }};
+}
+
+let db=load();
+if(!db||!db.users||Object.keys(db.users).length===0){db=seed();persist();}
+let me=null;
+let v={screen:"login",loginName:"",loginRole:"apprenant",module:null,phase:"lecon",iL:0,iQ:0,choix:null,bonnes:0};
+
+/* =========================================================
+   LOGIQUE
+========================================================= */
+function niveauPourXp(xp){let r=NIVEAUX[0];for(const n of NIVEAUX)if(xp>=n.min)r=n;return r;}
+function prochain(xp){return NIVEAUX.find(n=>xp<n.min)||null;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function connexion(name,role){
+  if(!name||name.trim().length<2)return;
+  name=name.trim();
+  let u=db.users[name]||emptyUser(name,role);
+  const hier=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  if(u.lastActive!==today()){
+    if(u.lastActive===hier)u.streak=(u.streak||0)+1;else u.streak=1;
+    u.lastActive=today();
+    if(u.streak>=3&&!u.badges.includes("assidu"))u.badges=[...u.badges,"assidu"];
+  }
+  u.role=role;
+  db.users[name]=u;persist();
+  me=u;
+  v.screen=(role==="manager")?"manager":"apprenant";
+  render();
+}
+function logout(){me=null;v.screen="login";render();}
+function resetDemo(){if(confirm("Réinitialiser toutes les données de démonstration ?")){db=seed();persist();me=null;v.screen="login";render();}}
+
+function openModule(id){v.module=MODULES.find(m=>m.id===id);v.phase="lecon";v.iL=0;v.iQ=0;v.choix=null;v.bonnes=0;render();}
+function setLecon(i){v.iL=i;render();}
+function startQuiz(){v.phase="quiz";render();}
+function answer(i){
+  if(v.choix!==null)return;
+  v.choix=i;
+  if(i===v.module.quiz[v.iQ].r){v.bonnes++;toast("Bonne réponse : réflexe métier validé");}
+  else toast("Réponse notée : l’explication aide à progresser");
+  render();
+}
+function nextQ(){
+  if(v.iQ+1<v.module.quiz.length){v.iQ++;v.choix=null;}
+  else{finir();v.phase="resultat";}
+  render();
+}
+function finir(){
+  const m=v.module,b=v.bonnes;
+  const prev=me.scores[m.id];
+  const best=Math.max(prev?prev.best:0,b);
+  const gain=Math.max(0,best-(prev?prev.best:0));
+  me.xp+=gain*XP_REP;
+  me.scores[m.id]={best,total:m.quiz.length};
+  const set=new Set(me.badges);
+  if(Object.keys(me.scores).length>=1)set.add("premier_pas");
+  if(b===m.quiz.length)set.add("sans_faute");
+  if(Object.keys(me.scores).filter(k=>me.scores[k].best===me.scores[k].total).length>=3)set.add("memoire");
+  if(MODULES.every(x=>me.scores[x.id]&&me.scores[x.id].best===x.quiz.length))set.add("expert");
+  me.badges=[...set];
+  db.users[me.name]=me;persist();
+  if(b===m.quiz.length)setTimeout(celebrate,80);
+  setTimeout(()=>toast(b===m.quiz.length?"Sans faute : badge débloqué":"Résultat enregistré dans le tableau manager"),120);
+}
+function replay(){v.phase="quiz";v.iQ=0;v.choix=null;v.bonnes=0;render();}
+function backMod(){v.module=null;render();}
+
+function toast(msg){
+  let w=document.querySelector('.toast-wrap');
+  if(!w){w=document.createElement('div');w.className='toast-wrap';document.body.appendChild(w);}
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;w.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(10px)';setTimeout(()=>t.remove(),250)},2100);
+}
+function celebrate(){
+  const c=document.createElement('div');c.className='celebrate';
+  const colors=['#2563EB','#F97316','#16A34A','#F59E0B','#DC2626'];
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');
+    s.style.left=(Math.random()*100)+'%';s.style.background=colors[i%colors.length];s.style.animationDelay=(Math.random()*.45)+'s';
+    s.style.transform='rotate('+(Math.random()*180)+'deg)';c.appendChild(s);
+  }
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2100);
+}
+
+
+/* =========================================================
+   RENDU
+========================================================= */
+const app=document.getElementById("app");
+function render(){
+  if(v.screen==="login")app.innerHTML=loginView();
+  else if(v.screen==="apprenant")app.innerHTML=v.module?moduleView():apprenantView();
+  else app.innerHTML=managerView();
+}
+
+function header(titre,badge){
+  return '<div class="header"><div class="h-left"><div class="logo-sm">'+icon("cap",18,"#fff")+'</div>'+
+    '<div><div class="h-kicker">ACSSUR Academy'+(badge?'<span class="h-badge">'+badge+'</span>':'')+'</div>'+
+    '<div class="h-titre">'+titre+'</div></div></div>'+
+    '<div class="h-right"><span class="h-nom">'+esc(me.name)+'</span>'+
+    '<button class="quit" onclick="logout()">'+icon("out",16)+'</button></div></div>';
+}
+function section(ic,txt){return '<div class="sec">'+icon(ic,16,"#64748B")+'<span>'+txt+'</span></div>';}
+
+/* ---- LOGIN ---- */
+function loginView(){
+  const noms=Object.keys(db.users).filter(n=>!n.includes("(démo)"));
+  return '<div class="login-wrap"><div class="login-card">'+
+    '<div class="brand-row"><div class="logo">'+icon("cap",26,"#fff")+'</div>'+
+    '<div><div class="brand-name">ACSSUR Academy</div><div class="brand-sub">Formation métier, santé senior</div></div></div>'+
+    '<div class="lab">Votre prénom et nom</div>'+
+    '<input class="input" id="nameInput" placeholder="Ex. Marie Dupont" value="'+esc(v.loginName)+'" '+
+      'oninput="v.loginName=this.value" onkeydown="if(event.key===\'Enter\')connexion(this.value,v.loginRole)">'+
+    '<div class="lab" style="margin-top:18px">Je me connecte en tant que</div>'+
+    '<div class="role-row">'+
+      '<button class="role'+(v.loginRole==="apprenant"?" active":"")+'" onclick="v.loginRole=\'apprenant\';render()">'+icon("book",18)+'Commercial</button>'+
+      '<button class="role'+(v.loginRole==="manager"?" active":"")+'" onclick="v.loginRole=\'manager\';render()">'+icon("bar",18)+'Manager</button>'+
+    '</div>'+
+    '<button class="btn full" style="margin-top:22px" onclick="connexion(document.getElementById(\'nameInput\').value,v.loginRole)">Entrer '+icon("arrow",18,"#fff")+'</button>'
+ +
+    '<div class="quick-demo"><span class="recent-t">Accès rapide pour la démonstration</span><div class="chips">'+
+      '<button class="chip" onclick="connexion(\'Sarah M. (démo)\',\'apprenant\')">Sarah, commerciale avancée</button>'+ 
+      '<button class="chip" onclick="connexion(\'Thomas L. (démo)\',\'apprenant\')">Thomas, commercial débutant</button>'+ 
+      '<button class="chip" onclick="connexion(\'Manager Acssur (démo)\',\'manager\')">Vue manager</button>'+ 
+    '</div></div>'
++
+    (noms.length?'<div class="recent"><span class="recent-t">Reprendre une session</span><div class="chips">'+
+      noms.map(n=>'<button class="chip" onclick="connexion(\''+esc(n).replace(/'/g,"\\'")+'\',db.users[\''+esc(n).replace(/'/g,"\\'")+'\'].role||\'apprenant\')">'+esc(n)+'</button>').join("")+
+      '</div></div>':'')+
+    '<button class="reset" onclick="resetDemo()">Réinitialiser les données de démonstration</button>'+
+    '</div>'+
+    '<div class="login-foot">Sur cet appareil, les progressions sont partagées entre les profils, le manager voit donc en direct l\'avancée de l\'équipe pour la démonstration.</div></div>';
+}
+
+/* ---- APPRENANT ---- */
+function apprenantView(){
+  const niv=niveauPourXp(me.xp),suiv=prochain(me.xp);
+  const faits=Object.keys(me.scores).length;
+  const pct=suiv?Math.round(((me.xp-niv.min)/(suiv.min-niv.min))*100):100;
+  let h=header("Mon parcours");
+  h+='<div class="hero"><div class="hero-top"><div><div class="hero-eye">Niveau actuel</div>'+
+     '<div class="hero-level" style="color:'+niv.couleur+'">'+niv.nom+'</div></div>'+
+     '<div class="hero-stats">'+
+       stat("trend","Points",me.xp,"#fff")+
+       stat("book","Modules",faits+"/"+TOTAL_MOD,"#fff")+
+       stat("flame","Série",(me.streak||0)+" j","#F97316")+
+     '</div></div>'+
+     '<div class="track"><div class="fill" style="width:'+pct+'%;background:linear-gradient(90deg,'+niv.couleur+',#F97316)"></div></div>'+
+     '<div class="prog-lab">'+(suiv?("Encore "+(suiv.min-me.xp)+" points pour devenir "+suiv.nom):"Niveau maximum atteint, vous êtes Référent métier")+'</div></div>'+
+     '<div class="quest-card"><div class="quest-ic">'+icon("target",20)+'</div><div><div class="quest-label">Défi du jour</div>'+ 
+     '<div class="quest-title">Valider un module en mode sans-faute</div>'+ 
+     '<div class="quest-txt">Objectif de démonstration : faire progresser la jauge, débloquer un badge et alimenter instantanément la vue manager.</div></div></div>';
+
+  h+=section("award","Mes badges")+'<div class="badge-row">';
+  BADGES.forEach(b=>{
+    const on=me.badges.includes(b.id);
+    h+='<div class="badge '+(on?"on":"off")+'"><div class="badge-ic">'+icon(on?b.ic:"lock",on?20:18)+'</div>'+
+       '<span class="badge-nom">'+b.nom+'</span><span class="badge-desc">'+b.desc+'</span></div>';
+  });
+  h+='</div>';
+
+  h+=section("book","Les modules")+'<div class="mod-grid">';
+  MODULES.forEach(m=>{
+    const sc=me.scores[m.id],fini=sc&&sc.best===m.quiz.length;
+    let meta;
+    if(sc)meta='<span style="color:'+(fini?"#16A34A":"#F97316")+';font-weight:600">'+(fini?(icon("check",14)+' Terminé'):("Score : "+sc.best+"/"+sc.total))+'</span>';
+    else meta='<span style="color:#94A3B8">'+m.lecons.length+' leçons · '+m.quiz.length+' questions</span>';
+    h+='<button class="mod-card" onclick="openModule(\''+m.id+'\')">'+
+       '<div class="mod-ic" style="background:'+m.accent+'">'+icon(m.ic,22,"#fff")+'</div>'+
+       '<div class="mod-body"><div class="mod-titre">'+m.titre+'</div><div class="mod-sub">'+m.sous+'</div>'+
+       '<div class="mod-meta" style="display:flex;align-items:center;gap:4px">'+meta+'</div></div>'+
+       icon("cright",20,"#CBD5E1")+'</button>';
+  });
+  h+='</div>';
+  return '<div class="page">'+h+'</div>';
+}
+function stat(ic,lab,val,c){
+  return '<div class="stat">'+icon(ic,15,c)+'<div class="stat-val" style="color:'+c+'">'+val+'</div><div class="stat-lab">'+lab+'</div></div>';
+}
+
+/* ---- MODULE ---- */
+function moduleView(){
+  const m=v.module;
+  let h='<button class="back" onclick="backMod()">'+icon("cleft",18)+' Retour aux modules</button>';
+  h+='<div class="mod-head"><div class="mod-ic" style="background:'+m.accent+'">'+icon(m.ic,26,"#fff")+'</div>'+
+     '<div><div class="mod-head-titre">'+m.titre+'</div><div class="mod-sub">'+m.sous+'</div></div></div>';
+
+  if(v.phase==="lecon"){
+    const l=m.lecons[v.iL],last=v.iL+1>=m.lecons.length;
+    h+='<div class="scenario">'+icon("target",18,m.accent)+'<div><strong>Cas terrain</strong><span>'+CHALLENGES[m.id]+'</span></div></div>';
+    h+='<div class="lecon"><div class="lecon-step">Leçon '+(v.iL+1)+' sur '+m.lecons.length+'</div>'+
+       '<div class="lecon-titre">'+l.t+'</div><p class="lecon-txt">'+l.c+'</p>'+
+       '<div class="lecon-nav">'+
+       (v.iL>0?'<button class="ghost" onclick="setLecon('+(v.iL-1)+')">'+icon("cleft",16)+' Précédent</button>':'')+
+       '<div style="flex:1"></div>'+
+       (last?'<button class="btn orange" onclick="startQuiz()">Passer au quiz '+icon("arrow",16,"#fff")+'</button>'
+            :'<button class="btn" onclick="setLecon('+(v.iL+1)+')">Continuer '+icon("cright",16,"#fff")+'</button>')+
+       '</div></div>';
+  }
+  else if(v.phase==="quiz"){
+    const Q=m.quiz[v.iQ],done=v.choix!==null;
+    const prog=((v.iQ+(done?1:0))/m.quiz.length)*100;
+    h+='<div class="lecon"><div class="quiz-head"><div class="lecon-step">Question '+(v.iQ+1)+' sur '+m.quiz.length+'</div>'+
+       '<div class="quiz-score">'+icon("star",14)+' Score live : '+v.bonnes+'/'+m.quiz.length+'</div></div>'+
+       '<div class="qprog"><div class="qprog-fill" style="width:'+prog+'%;background:'+m.accent+'"></div></div>'+
+       '<div class="quiz-q">'+Q.q+'</div><div class="opts">';
+    Q.o.forEach((opt,i)=>{
+      let cls="opt";
+      if(done){if(i===Q.r)cls="opt good";else if(i===v.choix)cls="opt bad";else cls="opt muted";}
+      let mark="";
+      if(done&&i===Q.r)mark=icon("check",18,"#16A34A");
+      else if(done&&i===v.choix)mark=icon("xc",18,"#DC2626");
+      h+='<button class="'+cls+'" '+(done?"disabled":"")+' onclick="answer('+i+')"><span>'+opt+'</span>'+mark+'</button>';
+    });
+    h+='</div>';
+    if(done)h+='<div class="explain">'+icon("spark",16,m.accent)+'<span>'+Q.e+'</span></div>'+
+            '<button class="btn full" style="margin-top:16px" onclick="nextQ()">'+(v.iQ+1<m.quiz.length?"Question suivante":"Voir mon résultat")+' '+icon("arrow",16,"#fff")+'</button>';
+    h+='</div>';
+  }
+  else{
+    const b=v.bonnes,tot=m.quiz.length,pct=Math.round(b/tot*100),parfait=b===tot;
+    const col=parfait?"#16A34A":m.accent;
+    h+='<div class="result"><div class="ring" style="border-color:'+col+'">'+
+       '<div class="ring-pct" style="color:'+col+'">'+pct+'%</div><div class="ring-frac">'+b+'/'+tot+'</div></div>'+
+       '<div class="result-titre">'+(parfait?"Parcours maîtrisé":pct>=50?"Bon travail":"À retravailler")+'</div>'+
+       '<p class="result-txt">'+(parfait?"Sans faute sur ce module, le sujet est acquis.":"Reprenez la leçon puis retentez le quiz pour gagner des points.")+'</p>'+
+       '<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center">'+
+       '<button class="ghost" onclick="replay()">'+icon("rotate",16)+' Recommencer</button>'+
+       '<button class="btn" onclick="backMod()">Autres modules '+icon("cright",16,"#fff")+'</button></div></div>';
+  }
+  return '<div class="page">'+h+'</div>';
+}
+
+/* ---- MANAGER ---- */
+function managerView(){
+  const app=Object.values(db.users).filter(u=>u.role!=="manager").sort((a,b)=>b.xp-a.xp);
+  const nb=app.length;
+  const xpMoy=nb?Math.round(app.reduce((s,u)=>s+u.xp,0)/nb):0;
+  const compl=nb?Math.round(app.reduce((s,u)=>s+Object.keys(u.scores).length,0)/(nb*TOTAL_MOD)*100):0;
+  const parMod=MODULES.map(m=>{
+    const p=app.filter(u=>u.scores[m.id]);
+    const taux=p.length?Math.round(p.reduce((s,u)=>s+u.scores[m.id].best/m.quiz.length,0)/p.length*100):0;
+    return {id:m.id,titre:m.titre,taux,faits:p.length,accent:m.accent};
+  });
+  const lac=parMod.filter(p=>p.faits>0).sort((a,b)=>a.taux-b.taux).slice(0,2);
+
+  let h=header("Suivi de l'équipe","Manager");
+  h+='<div class="kpi-row">'+
+     kpi("users","Commerciaux suivis",nb,"#2563EB")+
+     kpi("target","Complétion moyenne",compl+"%","#16A34A")+
+     kpi("trend","Points moyens",xpMoy,"#F97316")+'</div>';
+
+  if(lac.length){
+    h+='<div class="alert">'+icon("alert",18,"#B45309")+'<div><strong>Points de vigilance</strong><div style="margin-top:3px;color:#92400E">'+
+       'Les modules les moins maîtrisés par l\'équipe sont '+
+       lac.map((l,i)=>'<strong>'+l.titre+'</strong> ('+l.taux+'%)'+(i<lac.length-1?" et ":"")).join("")+
+       '. Un point collectif ou un coaching ciblé peut être utile.</div></div></div>';
+  }
+
+  h+=section("bar","Maîtrise par module")+'<div class="chart">';
+  parMod.forEach(p=>{
+    const col=(p.taux<60&&p.faits>0)?"#DC2626":p.accent;
+    h+='<div class="crow"><div class="clab">'+p.titre+'</div>'+
+       '<div class="ctrack"><div class="cfill" style="width:'+p.taux+'%;background:'+col+'"></div></div>'+
+       '<div class="cval">'+p.taux+'%</div></div>';
+  });
+  h+='</div>';
+
+  h+=section("users","Détail par commercial")+'<div class="table">'+
+     '<div class="tr-head"><span class="tc name">Commercial</span><span class="tc">Niveau</span><span class="tc">Points</span><span class="tc">Modules</span><span class="tc">Série</span></div>';
+  if(!app.length)h+='<div class="empty">Aucun commercial n\'a encore ouvert l\'espace. Dès qu\'un membre de l\'équipe se connecte et complète un module, il apparaît ici.</div>';
+  app.forEach((u,i)=>{
+    const niv=niveauPourXp(u.xp),faits=Object.keys(u.scores).length;
+    h+='<div class="tr"><span class="tc name"><span class="rang'+(i===0?" first":"")+'">'+(i+1)+'</span><span class="tr-nom">'+esc(u.name)+'</span></span>'+
+       '<span class="tc"><span class="pill" style="background:'+niv.couleur+'1A;color:'+niv.couleur+'">'+niv.nom+'</span></span>'+
+       '<span class="tc" style="font-weight:700;color:#0F172A">'+u.xp+'</span>'+
+       '<span class="tc"><span class="mini"><span class="mini-track"><span class="mini-fill" style="width:'+(faits/TOTAL_MOD*100)+'%"></span></span><span style="font-size:12px;color:#64748B;font-weight:600">'+faits+'/'+TOTAL_MOD+'</span></span></span>'+
+       '<span class="tc"><span class="flame" style="color:'+((u.streak||0)>=3?"#F97316":"#94A3B8")+'">'+icon("flame",14)+(u.streak||0)+'</span></span></div>';
+  });
+  h+='</div>';
+  return '<div class="page">'+h+'</div>';
+}
+function kpi(ic,lab,val,c){
+  return '<div class="kpi"><div class="kpi-ic" style="background:'+c+'15;color:'+c+'">'+icon(ic,20)+'</div>'+
+    '<div><div class="kpi-val">'+val+'</div><div class="kpi-lab">'+lab+'</div></div></div>';
+}
+
+render();
+</script>
+</body>
+</html>
